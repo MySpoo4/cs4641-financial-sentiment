@@ -1,0 +1,10 @@
+env/
+__pycache__/
+
+bert_checkpoints/
+
+models/
+
+.vscode/
+.idea/
+.DS_Store
