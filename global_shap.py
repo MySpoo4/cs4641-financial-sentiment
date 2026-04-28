@@ -4,7 +4,6 @@ import shap
 from collections import defaultdict
 from transformers import pipeline
 
-# IMPORTANT: Import your dataset module here
 from dataset import x, y
 
 
@@ -45,14 +44,14 @@ for class_index, class_label in enumerate(bert_class_names):
         for token, score in zip(tokens, scores):
             clean_token = token.strip().lower()
             if clean_token != "":
-                global_scores[clean_token].append(abs(score))
+                global_scores[clean_token].append(score)
 
     mean_scores = {word: np.mean(impacts) for word, impacts in global_scores.items()}
 
     df_global = pd.DataFrame(
-        list(mean_scores.items()), columns=["Keyword", "Mean Abs SHAP Impact"]
+        list(mean_scores.items()), columns=["Keyword", "Mean SHAP Direction"]
     )
-    top_global = df_global.sort_values(by="Mean Abs SHAP Impact", ascending=False).head(
+    top_global = df_global.sort_values(by="Mean SHAP Direction", ascending=False).head(
         10
     )
 
